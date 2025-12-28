@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login</title>
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <script src="js/jquery.js"></script>
+        <script src="js/bootstrap.min.js"></script>
+    </head>
+    <body>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-4 offset-4">
+               <br>
+               <br>
+                        <div class="text-center">
+                            <img class="img-fluid" src="Img/lote.png" alt="">
+                        </div>                     
+                        
+                            <div class="form-group">
+                                <label for="usuario"> Usuario :
+                                </label>
+                                <input type="text" name="idusuario"  id="idusuario" class="form-control"  required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password"> Password:</label>
+                                <input type="password" name="idpassword"  id="idpassword" class="form-control"   required>
+                            </div>
+                            <div class="form-group text-center">
+                                <button class="btn btn-success" onclick="showDiv()">Acceder</button>
+                                
+                            </div>
+                    
+                
+                </div>
+            </div>
+        </div>
+
+      
+    </body>
+</html>
+
+
+<script>
+       /* 
+        
+    function showDiv() {
+    
+        var modal1 = document.getElementById("idusuario").value;
+        var modal2 = document.getElementById("idpassword").value;
+            
+         if((modal1=="1234")&(modal2=="1234")){
+        
+         //window.open('indexprueba.html');
+
+         window.location.href = "indexprueba.html";
+        
+         }
+            }
+            
+          */  
+            </script>
+
+
+
+<link rel="stylesheet" href="//apps.bdimg.com/libs/jqueryui/1.10.4/css/jquery-ui.min.css">
+  <script src="//apps.bdimg.com/libs/jquery/1.10.2/jquery.min.js"></script>
+  <script src="//apps.bdimg.com/libs/jqueryui/1.10.4/jquery-ui.min.js"></script>
+ 
+<script>
+
+
+function showDiv() {
+
+    //$(document).ready(function () {
+   //$('#mensaje3').blur(function (event) {
+    var formData = {
+        idusuario: $("#idusuario").val(),
+        idpassword: $("#idpassword").val(),
+    
+    };
+
+    var request;
+
+    $.ajax({
+      type: "POST",
+      //url: "culpa2.php",
+      url: "acceso.php",
+      data: formData,
+      dataType: "json",
+      encode: true,
+      success: function(data){
+                obj = data;
+
+        var me=obj.numero;
+        var me2=obj.numero2;
+        var mundo1 = document.getElementById("idusuario").value;
+        var mundo2 = document.getElementById("idpassword").value;
+
+        if((me==mundo1)&(me2==mundo2)){
+            
+            window.location.href = "indexpanel.php";
+        
+        }
+        
+      }
+
+    }).done(function (data) {
+     console.log(data);
+    });
+    //event.preventDefault();
+  //});
+//});
+
+} 
+   
+</script>

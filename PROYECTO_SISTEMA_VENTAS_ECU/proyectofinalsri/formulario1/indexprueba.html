@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <title>Advanced Search Form</title>
+    
+<script src="//ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+</head>
+
+<body>
+    <div class="container" id="advanced-search-form">
+        <h2>Registro de gastos</h2>
+        <form>
+            <div class="form-group">
+                <label for="first-name">Tipo documento</label>
+                <input type="text" class="form-control" placeholder="Tipo documento" id="Tipo_documento">
+            </div>
+            <div class="form-group">
+                <label for="last-name">Serie-correlativo</label>
+                <input type="text" class="form-control" placeholder="Serie-correlativo" id="Serie-correlativo">
+            </div>
+            <div class="form-group">
+                <label for="country">Fecha emision</label>
+                <input type="text" class="form-control" placeholder="Fecha emision" id="Fecha_emision">
+            </div>
+            <div class="form-group">
+                <label for="number">Dni o Ruc del proveedor</label>
+                <input type="text" class="form-control" placeholder="Dni o Ruc del proveedor" id="dni_ruc">
+            </div>
+            <div class="form-group">
+                <label for="age">Nombre del proveedor</label>
+                <input type="text" class="form-control" placeholder="Nombre del proveedor" id="proveedor">
+            </div>
+            <div class="form-group">
+                <label for="email">Direccion</label>
+                <input type="text" class="form-control" placeholder="Direccion" id="direccion">
+            </div>
+            <div class="form-group">
+                
+            <div id="newRow"></div>
+            <button id="addRow" type="button" >Agregar</button>
+            <script type="text/javascript">
+              $("#addRow").click(function () {
+                var html = '';
+                html += '<div id="inputFormRow">';
+                html += '<label for="email">Producto/servicio</label>';
+                html += '<input type="text" class="form-control" placeholder="Producto/servicio" id="producto[]"name="producto[]">';
+                html += '<label for="email">Cantidad</label>';
+                html += '<input type="text" class="form-control" placeholder="Cantidad" id="Cantidad[]"name="Cantidad[]">';
+                html += '<label for="email">Sub total</label>';
+                html += '<input type="text" class="form-control" placeholder="Sub total" id="sub_total[]"name="sub_total[]">';
+                html += '<label for="category">Igv</label>';
+                html += '<input type="text" class="form-control" placeholder="Igv" id="igv[]"name="igv[]">';
+                html += '<label for="category">Importe total</label>';
+                html += '<input type="text" class="form-control" placeholder="Importe total" id="importe_total[]"name="importe_total[]">';
+                html += '<button id="removeRow" type="button" >Borrar</button>';
+                $('#newRow').append(html);
+            });
+
+            // borrar registro
+             $(document).on('click', '#removeRow', function () {
+             $(this).closest('#inputFormRow').remove();
+             });
+            </script>
+            </div>
+            
+            <div class="clearfix"></div>
+            <button type="submit" class="btn btn-info btn-lg btn-responsive" id="boton1" onclick="Geeks()"> <span class="glyphicon glyphicon-search"></span> Registra de gastos</button>
+        </form>
+    </div>
+</body>
+
+</html>
+
+
+
+
+<link rel="stylesheet" href="//apps.bdimg.com/libs/jqueryui/1.10.4/css/jquery-ui.min.css">
+<script src="//apps.bdimg.com/libs/jquery/1.10.2/jquery.min.js"></script>
+<script src="//apps.bdimg.com/libs/jqueryui/1.10.4/jquery-ui.min.js"></script>
+
+  <script type="text/javascript">
+      
+      var k;
+      function Geeks() {
+    var input = document.getElementsByName('producto[]');
+      k = input;
+
+      k.forEach(myFunction);
+      function myFunction(www) {
+      var qqq=www.value;
+
+      var xmlhttp=new XMLHttpRequest();
+      xmlhttp.onreadystatechange=function() {  }
+      xmlhttp.open("GET","registrabase/registro_gasto.php?TIPO_DOCUMENTO="+qqq,true);
+      xmlhttp.send();
+
+      }
+
+      }
+
+  </script>
+
